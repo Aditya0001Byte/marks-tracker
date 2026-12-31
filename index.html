@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marks Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>Marks Tracker</h1>
+    <nav>
+      <a href="#dashboard" id="tabDash">Dashboard</a>
+      <a href="#students" id="tabStudents">Students</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="dash">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div><b id="total"></b><span>Total students</span></div>
+        <div class="good"><b id="passed"></b><span>Passed</span></div>
+        <div class="bad"><b id="failed"></b><span>Failed</span></div>
+        <div><b id="avg"></b><span>Average</span></div>
+        <div><b id="rate"></b><span>Pass rate</span></div>
+        <div><b id="top"></b><span>Topper</span></div>
+      </div>
+      <p class="note" id="classNote"></p>
+      <div class="panel">
+        <h3>Marks by student (line = pass mark 40)</h3>
+        <div id="chart"></div>
+      </div>
+      <div class="grid">
+        <div class="panel"><h3>Pass and fail</h3><div id="donut" role="img"></div><p id="legend"></p></div>
+        <div class="panel"><h3>Marks distribution</h3><div id="bands"></div></div>
+        <div class="panel"><h3>Top 3</h3><ol id="best"></ol></div>
+        <div class="panel"><h3>Needs support</h3><p id="support"></p></div>
+      </div>
+    </section>
+
+    <section id="manage" hidden>
+      <h2>Students</h2>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search by name" aria-label="Search by name">
+        <select id="sort" aria-label="Sort students">
+          <option value="">Order added</option>
+          <option value="name">Name A–Z</option>
+          <option value="marks">Highest marks</option>
+        </select>
+        <button type="button" class="primary" id="open">+ Add student</button>
+      </div>
+      <ul id="list"></ul>
+    </section>
+    <div id="undoBox" role="status" hidden><span id="undoText"></span><button type="button" id="undo">Undo</button></div>
+  </main>
+
+  <dialog id="drawer">
+    <h2 id="formTitle">Add student</h2>
+    <form id="form" novalidate>
+      <label>Name <input id="name"></label>
+      <label>Marks (0–100) <input id="marks" type="number" min="0" max="100"></label>
+      <p id="error" role="alert"></p>
+      <button class="primary" id="save">Add student</button>
+      <button type="button" id="cancel">Cancel</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
